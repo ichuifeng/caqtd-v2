@@ -12,11 +12,23 @@ import { promisify } from 'node:util'
 
 const execFileAsync = promisify(execFile)
 
+import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-// 框架目录：优先配置项 config.qefDir → 环境变量 CAQTD_V2_DIR → ~/caqtd-v2
-const DEFAULT_QEF_DIR = process.env.CAQTD_V2_DIR || path.join(os.homedir(), 'caqtd-v2')
+// 框架目录：优先配置项 config.qefDir → 环境变量 CAQTD_V2_DIR → ~/caqtd-v2（及常见工作区路径，含 weekly.py 的目录优先）
+function defaultQefDir() {
+  const candidates = [
+    process.env.CAQTD_V2_DIR,
+    path.join(os.homedir(), 'caqtd-v2'),
+    path.join(os.homedir(), 'Documents', 'deepseek-harness', 'default-workspace', 'caqtd-v2'),
+  ].filter(Boolean)
+  for (const dir of candidates) {
+    try { if (fs.existsSync(path.join(dir, 'weekly.py'))) return dir } catch {}
+  }
+  return candidates[0] || path.join(os.homedir(), 'caqtd-v2')
+}
+const DEFAULT_QEF_DIR = defaultQefDir()
 // 三种模式：诊断（快，秒级）与数据更新（慢，季频 fetch 可能 10–30 分钟）。
 const SCRIPTS = { weekly: 'weekly.py', daily: 'run_full.py', update: 'tools_update_all.py' }
 const REPORT_TIMEOUT_MS = 180000
