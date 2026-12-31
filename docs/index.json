@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "title": {
+    "en": "CAQTD v2",
+    "zh": "CAQTD v2 中国A股结构诊断"
+  },
+  "description": {
+    "en": "DSH plugin index for CAQTD-v2",
+    "zh": "CAQTD-v2 的 DSH 插件索引源"
+  },
+  "plugins": [
+    {
+      "name": "dsh-caqtd-v2",
+      "title": "CAQTD v2",
+      "description": {
+        "en": "A-share market structure diagnostics: spectral gap, realized volatility and three-arm capital flow, distilled into a six-state regime reading.",
+        "zh": "A股市场结构诊断：谱隙 λ₁/λ₂、已实现波动 RV、资金合力 J_Y 三层读数、六状态判读与周报，季频资金背景并列展示。"
+      },
+      "icon": "icons/caqtd-v2.svg",
+      "author": "ichuifeng",
+      "homepage": "https://github.com/ichuifeng/caqtd-v2#readme",
+      "repository": {
+        "url": "https://github.com/ichuifeng/caqtd-v2",
+        "directory": "dsh-plugin"
+      },
+      "versions": [
+        {
+          "version": "2.0.0",
+          "publishTimestamp": 1798729059,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ichuifeng/caqtd-v2",
+            "commit": "2f49e981720b4c225446c2850a77077ac354b1e4",
+            "path": "dsh-plugin"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5"
+          }
+        }
+      ]
+    }
+  ]
+}

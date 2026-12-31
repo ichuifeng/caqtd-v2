@@ -134,6 +134,36 @@ python3 tools/rebuild_data.py
 插件不包含任何计算逻辑，只调用本仓库的 Python 脚本；框架目录通过配置项
 `qefDir` 或环境变量 `CAQTD_V2_DIR` 指定，默认 `~/caqtd-v2`。
 
+### 安装方式
+
+**方式一：DSH 网页版插件市场（社区目录）**
+在 DSH 网页版「DeepSeek Harness 插件市场」搜索 `caqtd`，点「安装」即可
+（插件以 GitHub 源码方式安装：`github:ichuifeng/caqtd-v2#<sha>`）。
+*需该条目合并进 awesome-dsh-plugin 社区目录后才可搜索到。*
+
+**方式二：发现索引（自定义索引源）**
+DSH → 插件 → 发现 → 添加索引源：
+
+```
+https://raw.githubusercontent.com/ichuifeng/caqtd-v2/main/docs/index.json
+```
+
+随后在发现页搜索 `caqtd` 安装（Git 源，固定到 `dsh-plugin/` 子目录）。
+
+**方式三：命令行（固定到 `dsh-plugin/` 子目录）**
+
+```bash
+dsh plugin --profile web add "github:ichuifeng/caqtd-v2#<commit>&path:/dsh-plugin"
+```
+
+**方式四：本地目录**
+DSH → 插件 → 添加插件 → 选择本仓库的 `dsh-plugin/` 目录，或
+`dsh plugin install <本仓库路径>/dsh-plugin`。
+
+> 安装插件前请先把本仓库克隆到要作为框架目录的位置（默认 `~/caqtd-v2`），
+> 并完成 `pip install -r requirements.txt` 与 `python3 tools/rebuild_data.py`。
+> 若框架在别处，设置环境变量 `CAQTD_V2_DIR=/path/to/caqtd-v2`。
+
 ## 已知局限（务必阅读）
 
 - 六状态样本约 325 个信号点（2020-04 起），状态 1 / 3 各约 24 个样本，统计效力有限。
