@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+
+# 数据不入库（约 10MB），用 tools/rebuild_data.py 重建
+data/
+
+# 生成物
+dashboard.html
