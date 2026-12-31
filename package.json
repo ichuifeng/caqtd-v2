@@ -1,7 +1,6 @@
 {
   "name": "dsh-caqtd-v2",
   "version": "2.0.0",
-  "private": true,
   "description": "CAQTD-v2 中国A股结构诊断框架：谱隙 λ₁/λ₂、已实现波动 RV、资金合力 J_Y 三层诊断 + 六状态判读 + 季频资金背景（并列展示，非预测）。每层均经严格测法验证。",
   "type": "module",
   "main": "./dsh-plugin/host.js",
