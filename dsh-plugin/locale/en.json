@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "CAQTD v2",
+    "description": "China A-share structure diagnosis: spectral gap λ₁/λ₂, realized volatility RV, and capital-flow resultant J_Y, plus a six-state reading and quarterly fund-flow background.",
+    "detail": "docs/DETAIL.md"
+  }
+}

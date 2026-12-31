@@ -1,0 +1,59 @@
+{
+  "name": "dsh-caqtd-v2",
+  "version": "2.0.0",
+  "description": "CAQTD-v2 中国A股结构诊断框架：谱隙 λ₁/λ₂、已实现波动 RV、资金合力 J_Y 三层诊断 + 六状态判读 + 季频资金背景（并列展示，非预测）。每层均经严格测法验证。",
+  "type": "module",
+  "main": "./host.js",
+  "exports": {
+    ".": "./host.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "host.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "license": "MIT",
+  "author": "ichuifeng",
+  "keywords": [
+    "caqtd",
+    "a-share",
+    "market-structure",
+    "dsh-plugin",
+    "quant",
+    "market-regime"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ichuifeng/caqtd-v2.git",
+    "directory": "dsh-plugin"
+  },
+  "homepage": "https://github.com/ichuifeng/caqtd-v2#readme"
+}
